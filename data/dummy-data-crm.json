@@ -1,0 +1,35 @@
+[
+  {
+    "customer": "Acme Corp",
+    "plan": "Premium",
+    "mrr_usd": 2500,
+    "renewal_in_days": 20,
+    "account_owner": "Rahul Mehta",
+    "industry": "E-commerce",
+    "seats": 45,
+    "product_usage_trend": "declining",
+    "signup_date": "2024-02-14"
+  },
+  {
+    "customer": "Globex Industries",
+    "plan": "Growth",
+    "mrr_usd": 1200,
+    "renewal_in_days": 95,
+    "account_owner": "Priya Nair",
+    "industry": "Manufacturing",
+    "seats": 18,
+    "product_usage_trend": "steady",
+    "signup_date": "2025-01-09"
+  },
+  {
+    "customer": "Initech Solutions",
+    "plan": "Premium",
+    "mrr_usd": 4800,
+    "renewal_in_days": 12,
+    "account_owner": "Rahul Mehta",
+    "industry": "SaaS",
+    "seats": 80,
+    "product_usage_trend": "growing",
+    "signup_date": "2023-11-02"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "customer": "Acme Corp",
+    "messages": [
+      { "channel": "#customer-success", "from": "Rahul Mehta", "date": "2026-07-06", "text": "Talked to Acme's finance head, she sounded frustrated on the call. Renewal is in 3 weeks and they haven't confirmed yet." }
+    ]
+  },
+  {
+    "customer": "Globex Industries",
+    "messages": [
+      { "channel": "#customer-success", "from": "Priya Nair", "date": "2026-06-29", "text": "Globex wants to expand seats, good sign for renewal. Sending quote today." }
+    ]
+  },
+  {
+    "customer": "Initech Solutions",
+    "messages": [
+      { "channel": "#customer-success", "from": "Rahul Mehta", "date": "2026-07-03", "text": "Initech CFO very engaged, asking about multi-entity. Could be a strong upsell if we move fast before renewal." }
+    ]
+  }
+]

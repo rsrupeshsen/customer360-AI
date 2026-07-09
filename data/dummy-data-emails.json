@@ -1,0 +1,35 @@
+[
+  {
+    "customer": "Acme Corp",
+    "emails": [
+      {
+        "from": "finance.head@acmecorp.com",
+        "date": "2026-07-05",
+        "subject": "Re: Renewal terms",
+        "snippet": "We're facing repeated issues with the API and a failed payment. Before we talk renewal, we need these resolved. Also wondering if there's flexibility on pricing given the seat count we're not fully using."
+      }
+    ]
+  },
+  {
+    "customer": "Globex Industries",
+    "emails": [
+      {
+        "from": "ops@globex.com",
+        "date": "2026-06-28",
+        "subject": "Adding 5 more seats",
+        "snippet": "Team is growing, we'd like to add 5 more seats to our current plan. Can someone send over the updated quote?"
+      }
+    ]
+  },
+  {
+    "customer": "Initech Solutions",
+    "emails": [
+      {
+        "from": "cfo@initech.com",
+        "date": "2026-07-02",
+        "subject": "Multi-entity requirement",
+        "snippet": "We're spinning up a new subsidiary and want to understand if your platform supports multi-entity management under one account. Keen to expand our usage if so."
+      }
+    ]
+  }
+]

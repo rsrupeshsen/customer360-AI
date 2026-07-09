@@ -1,0 +1,22 @@
+[
+  {
+    "customer": "Acme Corp",
+    "tickets": [
+      { "id": "T-201", "subject": "Card payment failed for bulk reimbursement", "status": "Open", "priority": "High", "days_open": 6 },
+      { "id": "T-198", "subject": "API returning 500 on /transactions endpoint", "status": "Open", "priority": "High", "days_open": 9 },
+      { "id": "T-190", "subject": "Request for extra admin seat", "status": "Resolved", "priority": "Low", "days_open": 0 }
+    ]
+  },
+  {
+    "customer": "Globex Industries",
+    "tickets": [
+      { "id": "T-244", "subject": "Question about export formats for accounting", "status": "Resolved", "priority": "Low", "days_open": 0 }
+    ]
+  },
+  {
+    "customer": "Initech Solutions",
+    "tickets": [
+      { "id": "T-260", "subject": "Interested in multi-entity setup for new subsidiary", "status": "Open", "priority": "Medium", "days_open": 2 }
+    ]
+  }
+]

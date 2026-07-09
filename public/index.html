@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer 360 — Volopay Growth Squad</title>
+    <style>
+      :root {
+        --navy: #0b1f3a;
+        --navy-2: #132a4d;
+        --ink: #1a2233;
+        --ink-soft: #5b6479;
+        --line: #e4e7ee;
+        --bg: #f6f7fa;
+        --card: #ffffff;
+        --accent: #2e5aac;
+        --accent-soft: #eaf0fb;
+        --green: #1d9e75;
+        --green-bg: #e1f5ee;
+        --green-tx: #04342c;
+        --amber: #ba7517;
+        --amber-bg: #faeeda;
+        --amber-tx: #412402;
+        --red: #a32d2d;
+        --red-bg: #fcebeb;
+        --red-tx: #501313;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        background: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .brand .name {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--navy);
+      }
+      .brand .sub {
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+      .lede {
+        color: var(--ink-soft);
+        font-size: 14px;
+        margin: 0 0 26px;
+        max-width: 560px;
+      }
+
+      .modeToggle {
+        display: flex;
+        gap: 6px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 4px;
+        width: fit-content;
+        margin-bottom: 22px;
+      }
+      .modeToggle button {
+        border: none;
+        background: transparent;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-soft);
+        cursor: pointer;
+      }
+      .modeToggle button.active {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+      .panel h2 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 14px;
+        color: var(--navy);
+      }
+
+      select {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        font-size: 14px;
+        background: #fff;
+        color: var(--ink);
+        margin-bottom: 14px;
+      }
+
+      .uploadGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .uploadCard {
+        border: 1.5px dashed var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.15s;
+      }
+      .uploadCard:hover {
+        border-color: var(--accent);
+      }
+      .uploadCard.loaded {
+        border-style: solid;
+        border-color: var(--green);
+        background: var(--green-bg);
+      }
+      .uploadCard .label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .uploadCard .status {
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+      .uploadCard.loaded .status {
+        color: var(--green-tx);
+      }
+      .uploadCard input {
+        display: none;
+      }
+
+      button.primary {
+        background: var(--navy);
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+      }
+      button.primary:disabled {
+        background: #b9c0ce;
+        cursor: not-allowed;
+      }
+      button.primary:not(:disabled):hover {
+        background: var(--navy-2);
+      }
+
+      .metaRow {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .chip {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .loading {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink-soft);
+        font-size: 13px;
+        padding: 14px 0;
+      }
+      .loading.show {
+        display: flex;
+      }
+      .spinner {
+        width: 15px;
+        height: 15px;
+        border: 2px solid var(--line);
+        border-top-color: var(--navy);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .result {
+        display: none;
+      }
+      .result.show {
+        display: block;
+      }
+
+      .resultHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .resultHead .cust {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .resultHead .stats {
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      .healthBadge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+      }
+      .healthBadge.low {
+        background: var(--red-bg);
+        color: var(--red-tx);
+      }
+      .healthBadge.med {
+        background: var(--amber-bg);
+        color: var(--amber-tx);
+      }
+      .healthBadge.high {
+        background: var(--green-bg);
+        color: var(--green-tx);
+      }
+
+      .section {
+        margin-bottom: 16px;
+      }
+      .section .stitle {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+      .summaryText {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+
+      ul.tags {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      ul.tags li {
+        font-size: 13.5px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        line-height: 1.5;
+      }
+      ul.tags.risk li {
+        background: var(--red-bg);
+        color: var(--red-tx);
+      }
+      ul.tags.opp li {
+        background: var(--green-bg);
+        color: var(--green-tx);
+      }
+
+      .actionBox {
+        background: var(--navy);
+        color: #fff;
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .actionBox .stitle {
+        color: #b9c6e0;
+      }
+      .actionBox .actionText {
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+
+      .reasoning {
+        font-size: 13px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        margin-top: 14px;
+      }
+
+      .error {
+        background: var(--red-bg);
+        color: var(--red-tx);
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        display: none;
+        margin-bottom: 14px;
+      }
+      .error.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="mark">V</div>
+          <div>
+            <div class="name">Customer 360</div>
+            <div class="sub">Growth Squad prototype</div>
+          </div>
+        </div>
+      </header>
+
+      <h1>See the full customer picture in one screen</h1>
+      <p class="lede">
+        Pulls CRM, support, email, and Slack data into one view, then uses AI to
+        summarise the account, flag risks and opportunities, and recommend the
+        next best action.
+      </p>
+
+      <div class="modeToggle">
+        <button id="tabSample" class="active">Sample customers</button>
+        <button id="tabUpload">Upload your own data</button>
+      </div>
+
+      <div class="panel" id="samplePanel">
+        <h2>Choose a customer</h2>
+        <select id="customerSelect">
+          <option value="">Select a customer…</option>
+          <option value="Acme Corp">Acme Corp</option>
+          <option value="Globex Industries">Globex Industries</option>
+          <option value="Initech Solutions">Initech Solutions</option>
+        </select>
+        <button class="primary" id="generateSample">
+          Generate Customer 360
+        </button>
+      </div>
+
+      <div class="panel" id="uploadPanel" style="display: none">
+        <h2>Upload data sources (JSON)</h2>
+        <div class="uploadGrid">
+          <label class="uploadCard" id="cardCrm">
+            <div class="label">CRM data</div>
+            <div class="status" id="statusCrm">Click to choose file</div>
+            <input type="file" accept=".json" data-source="crm" />
+          </label>
+          <label class="uploadCard" id="cardSupport">
+            <div class="label">Support tickets</div>
+            <div class="status" id="statusSupport">Click to choose file</div>
+            <input type="file" accept=".json" data-source="support" />
+          </label>
+          <label class="uploadCard" id="cardEmails">
+            <div class="label">Customer emails</div>
+            <div class="status" id="statusEmails">Click to choose file</div>
+            <input type="file" accept=".json" data-source="emails" />
+          </label>
+          <label class="uploadCard" id="cardSlack">
+            <div class="label">Slack conversations</div>
+            <div class="status" id="statusSlack">Click to choose file</div>
+            <input type="file" accept=".json" data-source="slack" />
+          </label>
+        </div>
+        <select id="uploadCustomerSelect" style="margin-bottom: 14px">
+          <option value="">Which customer to analyse?</option>
+        </select>
+        <button class="primary" id="generateUpload" disabled>
+          Upload all 4 files first
+        </button>
+      </div>
+
+      <div class="error" id="errorBox"></div>
+      <div class="loading" id="loadingBox">
+        <div class="spinner"></div>
+        <span>Analysing account data…</span>
+      </div>
+
+      <div class="result" id="resultBox">
+        <div class="panel">
+          <div class="resultHead">
+            <div>
+              <div class="cust" id="rCustomer">—</div>
+              <div class="stats" id="rMeta">—</div>
+            </div>
+            <div class="healthBadge" id="rHealthBadge">—</div>
+          </div>
+
+          <div class="section">
+            <div class="stitle">🧠 Executive Summary</div>
+            <div class="summaryText" id="rSummary">—</div>
+          </div>
+
+          <div class="section">
+            <div class="stitle">Risks</div>
+            <ul class="tags risk" id="rRisks"></ul>
+          </div>
+
+          <div class="section">
+            <div class="stitle">Opportunities</div>
+            <ul class="tags opp" id="rOpps"></ul>
+          </div>
+
+          <div class="section actionBox">
+            <div class="stitle">Next best action</div>
+            <div class="actionText" id="rAction">—</div>
+          </div>
+
+          <div class="reasoning" id="rReasoning"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const SAMPLE_DATA = {
+        crm: [
+          {
+            customer: "Acme Corp",
+            plan: "Premium",
+            mrr_usd: 2500,
+            renewal_in_days: 20,
+            account_owner: "Rahul Mehta",
+            industry: "E-commerce",
+            seats: 45,
+            product_usage_trend: "declining",
+            signup_date: "2024-02-14",
+          },
+          {
+            customer: "Globex Industries",
+            plan: "Growth",
+            mrr_usd: 1200,
+            renewal_in_days: 95,
+            account_owner: "Priya Nair",
+            industry: "Manufacturing",
+            seats: 18,
+            product_usage_trend: "steady",
+            signup_date: "2025-01-09",
+          },
+          {
+            customer: "Initech Solutions",
+            plan: "Premium",
+            mrr_usd: 4800,
+            renewal_in_days: 12,
+            account_owner: "Rahul Mehta",
+            industry: "SaaS",
+            seats: 80,
+            product_usage_trend: "growing",
+            signup_date: "2023-11-02",
+          },
+        ],
+        support: [
+          {
+            customer: "Acme Corp",
+            tickets: [
+              {
+                id: "T-201",
+                subject: "Card payment failed for bulk reimbursement",
+                status: "Open",
+                priority: "High",
+                days_open: 6,
+              },
+              {
+                id: "T-198",
+                subject: "API returning 500 on /transactions endpoint",
+                status: "Open",
+                priority: "High",
+                days_open: 9,
+              },
+              {
+                id: "T-190",
+                subject: "Request for extra admin seat",
+                status: "Resolved",
+                priority: "Low",
+                days_open: 0,
+              },
+            ],
+          },
+          {
+            customer: "Globex Industries",
+            tickets: [
+              {
+                id: "T-244",
+                subject: "Question about export formats for accounting",
+                status: "Resolved",
+                priority: "Low",
+                days_open: 0,
+              },
+            ],
+          },
+          {
+            customer: "Initech Solutions",
+            tickets: [
+              {
+                id: "T-260",
+                subject: "Interested in multi-entity setup for new subsidiary",
+                status: "Open",
+                priority: "Medium",
+                days_open: 2,
+              },
+            ],
+          },
+        ],
+        emails: [
+          {
+            customer: "Acme Corp",
+            emails: [
+              {
+                from: "finance.head@acmecorp.com",
+                date: "2026-07-05",
+                subject: "Re: Renewal terms",
+                snippet:
+                  "We're facing repeated issues with the API and a failed payment. Before we talk renewal, we need these resolved. Also wondering if there's flexibility on pricing given the seat count we're not fully using.",
+              },
+            ],
+          },
+          {
+            customer: "Globex Industries",
+            emails: [
+              {
+                from: "ops@globex.com",
+                date: "2026-06-28",
+                subject: "Adding 5 more seats",
+                snippet:
+                  "Team is growing, we'd like to add 5 more seats to our current plan. Can someone send over the updated quote?",
+              },
+            ],
+          },
+          {
+            customer: "Initech Solutions",
+            emails: [
+              {
+                from: "cfo@initech.com",
+                date: "2026-07-02",
+                subject: "Multi-entity requirement",
+                snippet:
+                  "We're spinning up a new subsidiary and want to understand if your platform supports multi-entity management under one account. Keen to expand our usage if so.",
+              },
+            ],
+          },
+        ],
+        slack: [
+          {
+            customer: "Acme Corp",
+            messages: [
+              {
+                channel: "#customer-success",
+                from: "Rahul Mehta",
+                date: "2026-07-06",
+                text: "Talked to Acme's finance head, she sounded frustrated on the call. Renewal is in 3 weeks and they haven't confirmed yet.",
+              },
+            ],
+          },
+          {
+            customer: "Globex Industries",
+            messages: [
+              {
+                channel: "#customer-success",
+                from: "Priya Nair",
+                date: "2026-06-29",
+                text: "Globex wants to expand seats, good sign for renewal. Sending quote today.",
+              },
+            ],
+          },
+          {
+            customer: "Initech Solutions",
+            messages: [
+              {
+                channel: "#customer-success",
+                from: "Rahul Mehta",
+                date: "2026-07-03",
+                text: "Initech CFO very engaged, asking about multi-entity. Could be a strong upsell if we move fast before renewal.",
+              },
+            ],
+          },
+        ],
+      };
+
+      const uploaded = { crm: null, support: null, emails: null, slack: null };
+
+      document.getElementById("tabSample").onclick = () => switchMode("sample");
+      document.getElementById("tabUpload").onclick = () => switchMode("upload");
+
+      function switchMode(mode) {
+        document
+          .getElementById("tabSample")
+          .classList.toggle("active", mode === "sample");
+        document
+          .getElementById("tabUpload")
+          .classList.toggle("active", mode === "upload");
+        document.getElementById("samplePanel").style.display =
+          mode === "sample" ? "block" : "none";
+        document.getElementById("uploadPanel").style.display =
+          mode === "upload" ? "block" : "none";
+        document.getElementById("resultBox").classList.remove("show");
+        document.getElementById("errorBox").classList.remove("show");
+      }
+
+      document
+        .querySelectorAll("#uploadPanel input[type=file]")
+        .forEach((inp) => {
+          inp.addEventListener("change", async (e) => {
+            const source = e.target.dataset.source;
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+              const text = await file.text();
+              const parsed = JSON.parse(text);
+              uploaded[source] = parsed;
+              const card = document.getElementById(
+                "card" + source[0].toUpperCase() + source.slice(1),
+              );
+              const status = document.getElementById(
+                "status" + source[0].toUpperCase() + source.slice(1),
+              );
+              card.classList.add("loaded");
+              status.textContent = file.name + " loaded";
+              checkUploadsReady();
+            } catch (err) {
+              showError(
+                "Could not read " +
+                  file.name +
+                  " — make sure it is valid JSON.",
+              );
+            }
+          });
+        });
+
+      function checkUploadsReady() {
+        const allLoaded = Object.values(uploaded).every((v) => v !== null);
+        const btn = document.getElementById("generateUpload");
+        const select = document.getElementById("uploadCustomerSelect");
+        if (allLoaded) {
+          btn.disabled = false;
+          btn.textContent = "Generate Customer 360";
+          const names = new Set();
+          uploaded.crm.forEach((c) => names.add(c.customer));
+          select.innerHTML =
+            '<option value="">Which customer to analyse?</option>' +
+            [...names]
+              .map((n) => `<option value="${n}">${n}</option>`)
+              .join("");
+        }
+      }
+
+      document.getElementById("generateSample").onclick = () => {
+        const name = document.getElementById("customerSelect").value;
+        if (!name) {
+          showError("Select a customer first.");
+          return;
+        }
+        runAnalysis(name, SAMPLE_DATA);
+      };
+
+      document.getElementById("generateUpload").onclick = () => {
+        const name = document.getElementById("uploadCustomerSelect").value;
+        if (!name) {
+          showError("Select which customer to analyse.");
+          return;
+        }
+        runAnalysis(name, uploaded);
+      };
+
+      function showError(msg) {
+        const box = document.getElementById("errorBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        setTimeout(() => box.classList.remove("show"), 4000);
+      }
+
+      function findFor(list, customer) {
+        return (list || []).find((x) => x.customer === customer) || null;
+      }
+
+      async function runAnalysis(customerName, data) {
+        document.getElementById("errorBox").classList.remove("show");
+        document.getElementById("resultBox").classList.remove("show");
+        document.getElementById("loadingBox").classList.add("show");
+
+        const crm = findFor(data.crm, customerName);
+        const support = findFor(data.support, customerName);
+        const emails = findFor(data.emails, customerName);
+        const slack = findFor(data.slack, customerName);
+
+        const combined = {
+          customer: customerName,
+          crm: crm,
+          support_tickets: support ? support.tickets : [],
+          recent_emails: emails ? emails.emails : [],
+          slack_notes: slack ? slack.messages : [],
+        };
+
+        const prompt = `You are a customer success analyst at a B2B fintech company (spend management / expense platform).
+You will be given aggregated account data for one customer, pulled from 4 systems: CRM, support tickets, emails, and internal Slack notes.
+
+Account data:
+${JSON.stringify(combined, null, 2)}
+
+Analyse this account and respond with ONLY valid JSON (no markdown fences, no preamble) in exactly this shape:
+{
+  "health_score": <integer 0-100>,
+  "health_label": "<one of: Low, Medium, High — Low means at-risk, High means healthy>",
+  "summary": "<2-3 sentence plain-English summary of what's going on with this account right now>",
+  "risks": ["<short risk 1>", "<short risk 2>", ...],
+  "opportunities": ["<short opportunity 1>", "<short opportunity 2>", ...],
+  "next_best_action": "<1-2 concrete, specific sentences on what the account owner should do next, with urgency if relevant>",
+  "reasoning": "<1-2 sentences briefly explaining WHY you scored the health this way, referencing the specific signals from the data>"
+}
+
+Rules:
+- Base every claim strictly on the data given. Do not invent facts.
+- If a section has no clear signal (e.g. no risks), return an empty array, don't force one.
+- Keep risks and opportunities short (under 15 words each).
+- Weigh renewal timing, open high-priority tickets, and email/Slack sentiment together when scoring health.`;
+
+        try {
+          const response = await fetch("/api/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: prompt }),
+          });
+          const json = await response.json();
+
+          if (!response.ok || json.error) {
+            throw new Error(json.error || "Server error generating analysis");
+          }
+
+          let cleaned = json.text
+            .trim()
+            .replace(/^```json/, "")
+            .replace(/^```/, "")
+            .replace(/```$/, "")
+            .trim();
+          const parsed = JSON.parse(cleaned);
+
+          renderResult(customerName, crm, support, parsed);
+        } catch (err) {
+          showError(
+            "Something went wrong generating the analysis: " + err.message,
+          );
+          console.error(err);
+        } finally {
+          document.getElementById("loadingBox").classList.remove("show");
+        }
+      }
+
+      function renderResult(customerName, crm, support, r) {
+        document.getElementById("rCustomer").textContent = customerName;
+        const metaBits = [];
+        if (crm) {
+          metaBits.push(crm.plan + " plan");
+          metaBits.push("$" + crm.mrr_usd.toLocaleString() + " MRR");
+          metaBits.push("Renewal in " + crm.renewal_in_days + " days");
+        }
+        if (support) {
+          const openCount = support.tickets.filter(
+            (t) => t.status === "Open",
+          ).length;
+          metaBits.push(
+            openCount + " open ticket" + (openCount === 1 ? "" : "s"),
+          );
+        }
+        document.getElementById("rMeta").textContent = metaBits.join(" · ");
+
+        const badge = document.getElementById("rHealthBadge");
+        badge.textContent =
+          "Health " + r.health_score + "/100 — " + r.health_label;
+        badge.className =
+          "healthBadge " +
+          (r.health_label === "Low"
+            ? "low"
+            : r.health_label === "Medium"
+              ? "med"
+              : "high");
+
+        document.getElementById("rSummary").textContent = r.summary;
+
+        const risksEl = document.getElementById("rRisks");
+        risksEl.innerHTML = r.risks.length
+          ? r.risks.map((x) => `<li>${x}</li>`).join("")
+          : '<li style="background:var(--accent-soft);color:var(--accent)">No significant risks identified</li>';
+
+        const oppsEl = document.getElementById("rOpps");
+        oppsEl.innerHTML = r.opportunities.length
+          ? r.opportunities.map((x) => `<li>${x}</li>`).join("")
+          : '<li style="background:var(--accent-soft);color:var(--accent)">No specific opportunities flagged</li>';
+
+        document.getElementById("rAction").textContent = r.next_best_action;
+        document.getElementById("rReasoning").textContent =
+          "Why: " + r.reasoning;
+
+        document.getElementById("resultBox").classList.add("show");
+      }
+    </script>
+  </body>
+</html>
