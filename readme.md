@@ -1,6 +1,7 @@
 # Customer 360 AI Dashboard
 
 A Customer 360 dashboard built as part of the Volopay Growth Squad Assignment.
+Demo Link:- https://customer360-ai.vercel.app/
 
 ## Features
 
